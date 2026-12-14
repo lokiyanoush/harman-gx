@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>HARMAN | نسل جدید مانیتورهای هوشمند خودرو</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307060a'/%3E%3Cpath d='M7 8v16M25 8v16M7 16h18' stroke='%23fa1e4e' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
   <script>
@@ -2399,6 +2399,566 @@
       border: 2px solid rgba(255, 255, 255, 0.34);
       box-shadow: 0 0 18px rgba(255, 255, 255, 0.18);
     }
+    /* Hide mobile-only elements cleanly on desktop (> 768px) */
+    #gx-mobile-hero-specs,
+    #gx-mobile-bottom-nav,
+    #gx-mobile-drawer,
+    #gx-mobile-drawer-backdrop {
+      display: none;
+    }
+
+    /* ============================================================
+       DEDICATED MOBILE-ONLY EXPERIENCE (<= 768px)
+       Strictly isolated inside @media (max-width: 768px) — ZERO desktop change
+    ============================================================ */
+    @media (max-width: 768px) {
+      html,
+      body {
+        overflow-x: clip !important;
+        max-width: 100vw;
+      }
+      section,
+      footer {
+        overflow-x: clip;
+      }
+
+      /* 1. Uncluttered 58px Mobile Top Bar */
+      #navbar > .max-w-7xl {
+        padding: 0 14px 0 54px !important;
+        max-width: 100% !important;
+      }
+      #navbar > .max-w-7xl > div {
+        height: 58px !important;
+      }
+      #navbar > .max-w-7xl > div > div:first-child,
+      #navbar > .max-w-7xl > div > div:last-child {
+        display: contents;
+      }
+      #navbar a[href="#hero"] {
+        order: 1;
+        margin-left: auto;
+        gap: 0 !important;
+      }
+      #navbar a[href="#hero"] > div {
+        width: 92px !important;
+        height: 30px !important;
+      }
+      #navbar a[href="#hero"] > span {
+        display: none !important;
+      }
+      #navbar nav,
+      #navbar-profile-btn,
+      #navbar button[onclick="openDemoModal()"],
+      #mobileMenuBtn,
+      #mobileMenu,
+      #gx-audio-volume-module {
+        display: none !important;
+      }
+      #gx-header-theme-controls {
+        position: static !important;
+        transform: none !important;
+        order: 2;
+        margin-inline-end: 8px;
+      }
+      #gx-theme-switch {
+        height: 28px !important;
+      }
+      .gx-theme-opt {
+        padding: 0 7px !important;
+        font-size: 9px !important;
+      }
+      html[data-theme="normal"] #gx-header-theme-controls {
+        gap: 6px !important;
+      }
+      html[data-theme="normal"] #gx-light-mode-btn {
+        width: 28px !important;
+        height: 28px !important;
+      }
+      #gx-light-mode-btn svg {
+        width: 14px !important;
+        height: 14px !important;
+      }
+      #navbar-search-btn {
+        order: 3;
+        width: 34px !important;
+        height: 34px !important;
+      }
+      #gx-headphone-dock {
+        left: 10px !important;
+        width: 36px !important;
+        height: 38px !important;
+      }
+      #gx-headphone-dock-svg {
+        width: 30px !important;
+        height: 30px !important;
+      }
+
+      /* 2. Hero Typography, Monitor & Compact 3-Card Spec Row */
+      #hero {
+        padding-top: 74px !important;
+        padding-bottom: 18px !important;
+      }
+      .hero-shell {
+        padding-inline: 16px !important;
+      }
+      #hero h1 {
+        font-size: clamp(1.75rem, 7.2vw, 2.35rem) !important;
+        line-height: 1.3 !important;
+        margin-bottom: 10px !important;
+      }
+      #hero h1 + p {
+        font-size: 14.5px !important;
+        line-height: 1.75 !important;
+      }
+      #parallaxStage {
+        margin-top: 6px !important;
+        padding-block: 4px !important;
+      }
+      #parallaxStage > [data-parallax-depth="0.58"],
+      #parallaxStage > [data-parallax-depth="0.65"],
+      #parallaxStage > [data-parallax-depth="0.55"] {
+        display: none !important;
+      }
+      .harman-hero-logo {
+        width: 94vw !important;
+        transform: scale(1.2) translateY(-2%) !important;
+      }
+      .hero-monitor-img,
+      #hero-monitor-img {
+        width: 92vw !important;
+        max-width: 480px !important;
+        max-height: 36vh !important;
+      }
+      #gx-mobile-hero-specs {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        width: 100%;
+        margin-top: 10px;
+        position: relative;
+        z-index: 30;
+      }
+      .gx-mobile-spec-chip {
+        padding: 8px 6px;
+        text-align: center;
+        background: rgba(21, 18, 29, 0.9);
+        border: 1px solid rgba(250, 30, 78, 0.5);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
+      }
+      .gx-mobile-spec-label {
+        font-family: 'Chakra Petch', sans-serif;
+        font-size: 9px;
+        letter-spacing: 0.08em;
+        color: #fa1e4e;
+        text-transform: uppercase;
+      }
+      .gx-mobile-spec-val {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-top: 2px;
+        line-height: 1.25;
+      }
+      html[data-theme="normal"] .gx-mobile-spec-chip {
+        border-radius: 12px !important;
+        border-color: rgba(255, 255, 255, 0.11) !important;
+        background: rgba(18, 18, 26, 0.78) !important;
+      }
+      html[data-theme="normal"][data-mode="light"] .gx-mobile-spec-chip {
+        background: rgba(255, 255, 255, 0.92) !important;
+        border-color: rgba(17, 19, 26, 0.1) !important;
+        box-shadow: 0 8px 20px rgba(17, 19, 26, 0.07) !important;
+      }
+      html[data-theme="normal"][data-mode="light"] .gx-mobile-spec-label {
+        color: #e11d48 !important;
+      }
+      html[data-theme="normal"][data-mode="light"] .gx-mobile-spec-val {
+        color: #11131a !important;
+      }
+
+      /* Floating / Docking CTAs cleanly above Floating Bottom Nav */
+      #floating-hero-cta.is-floating {
+        width: calc(100vw - 24px) !important;
+        max-width: 440px !important;
+        padding: 10px 12px !important;
+        bottom: calc(82px + env(safe-area-inset-bottom)) !important;
+        z-index: 45 !important;
+      }
+      #floating-hero-cta.is-docked {
+        width: 100% !important;
+        padding: 6px 14px !important;
+      }
+      #hero-cta-dock {
+        margin-top: -30px !important;
+        padding-block: 8px 14px !important;
+      }
+      #hero-cta-buttons {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px !important;
+        width: 100%;
+      }
+      #hero-cta-buttons a,
+      #hero-cta-buttons button {
+        min-height: 44px !important;
+        padding: 0 10px !important;
+        font-size: 13px !important;
+        justify-content: center;
+      }
+      #floating-hero-cta .hero-scroll-cue {
+        display: none !important;
+      }
+
+      /* 3. Zoomed-In Center Console Dashboard Showcase */
+      #dashboard-showcase {
+        direction: ltr;
+        overflow-x: clip !important;
+        margin-top: -10px !important;
+      }
+      #dashboard-frame {
+        width: 185vw !important;
+        max-width: none !important;
+        position: relative !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        margin-bottom: -10% !important;
+      }
+      #dashboard-car-badge {
+        max-width: 100vw !important;
+        padding-inline: 4vw !important;
+        font-size: clamp(0.98rem, 4.6vw, 1.38rem) !important;
+        letter-spacing: 0.08em !important;
+      }
+
+      /* 4. Brands Section (2-column grid & comfortable marquee) */
+      #brands {
+        padding-top: 22px !important;
+        padding-bottom: 42px !important;
+      }
+      #brands h2 {
+        font-size: 1.45rem !important;
+      }
+      #brands p {
+        font-size: 13.5px !important;
+        line-height: 1.75 !important;
+      }
+      .brand-marquee-item {
+        padding: 10px 16px !important;
+      }
+      .brand-marquee-logo {
+        height: 30px !important;
+      }
+      #brandsGrid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+      }
+      .brand-grid-card {
+        padding: 18px 12px !important;
+        min-height: 108px;
+      }
+      .brand-grid-logo {
+        height: 38px !important;
+        max-width: 58px !important;
+      }
+      .brand-grid-card > div:nth-child(2) {
+        font-size: 13px !important;
+      }
+
+      /* 5. Products Showcase: Horizontal Filter Strip + 1-Col Spacious Cards */
+      #samples {
+        padding-top: 38px !important;
+        padding-bottom: 48px !important;
+      }
+      #samples h2 {
+        font-size: 1.5rem !important;
+      }
+      #filterTabs {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        max-width: 100%;
+        padding-bottom: 4px;
+        gap: 8px !important;
+      }
+      #filterTabs::-webkit-scrollbar {
+        display: none;
+      }
+      .filter-tab {
+        min-height: 40px !important;
+        padding: 0 16px !important;
+        font-size: 13px !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+      }
+      #productsGrid {
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+      }
+      .product-card {
+        padding: 18px !important;
+      }
+      .product-card h3 {
+        font-size: 17.5px !important;
+      }
+      .product-card .flex-wrap span {
+        font-size: 12px !important;
+        padding: 5px 10px !important;
+      }
+      .product-card .text-sm,
+      .product-card .text-base {
+        font-size: 16px !important;
+      }
+      .product-card button {
+        min-height: 44px !important;
+        padding: 10px 18px !important;
+        font-size: 13px !important;
+      }
+
+      /* 6. Standards/Warranty Cards & Footer Stack + Bottom Clearance */
+      section.border-y {
+        padding-block: 38px !important;
+      }
+      section.border-y h3 {
+        font-size: 1.2rem !important;
+      }
+      section.border-y .grid.sm\:grid-cols-2 {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+      }
+      section.border-y .gx-chamfer-sm {
+        padding: 16px !important;
+      }
+      section.border-y .gx-chamfer-sm .text-xs {
+        font-size: 14.5px !important;
+      }
+      section.border-y .gx-chamfer-sm p {
+        font-size: 13px !important;
+        line-height: 1.65 !important;
+      }
+      #footer > div {
+        padding-bottom: 96px !important;
+      }
+      #footer > div > div > .h-\[180px\] {
+        height: 140px !important;
+        margin-bottom: 16px !important;
+      }
+      #footer > div > div > .grid {
+        grid-template-columns: 1fr !important;
+        gap: 22px !important;
+        padding: 20px !important;
+      }
+      #footer p,
+      #footer li {
+        font-size: 13.5px !important;
+        line-height: 1.75 !important;
+      }
+      #footerForm input,
+      #footerForm button {
+        min-height: 44px !important;
+        font-size: 13.5px !important;
+      }
+
+      /* 7. Mobile Modals & Gallery Polish */
+      #specsModal,
+      #demoModal,
+      #gx-account-modal,
+      #gx-search-overlay {
+        z-index: 125 !important;
+      }
+      #specsModalPanel,
+      #gx-account-modal .gx-account-card,
+      #gx-search-overlay > div,
+      #demoModal > div {
+        width: 94vw !important;
+        max-width: 94vw !important;
+        max-height: 88vh !important;
+      }
+      #specsModalScrollBody,
+      .gx-account-scroll-body {
+        padding: 18px !important;
+      }
+      #specsModalPanel > button,
+      #gxAccountCloseBtn,
+      #gxSearchCloseBtn,
+      #demoModal > div > button {
+        width: 40px !important;
+        height: 40px !important;
+        top: 14px !important;
+        left: 14px !important;
+        font-size: 18px !important;
+      }
+      .modal-gallery-arrow {
+        width: 40px !important;
+        height: 40px !important;
+      }
+      .modal-thumb-btn {
+        width: 74px !important;
+      }
+      #specsModalContent .border-b {
+        font-size: 13.5px !important;
+      }
+      #modalAddToCartBtn,
+      #gxAccountSubmitBtn,
+      #gxAccountLogoutBtn,
+      #demoForm button {
+        min-height: 46px !important;
+        font-size: 14px !important;
+      }
+
+      /* 8. Floating Mobile Bottom Nav & Slide-Up Drawer */
+      #gx-mobile-bottom-nav {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: calc(10px + env(safe-area-inset-bottom));
+        z-index: 110;
+        height: 62px;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        align-items: center;
+        padding: 0 4px;
+        background: rgba(12, 12, 18, 0.92);
+        border: 1px solid rgba(250, 30, 78, 0.35);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 18px rgba(250, 30, 78, 0.14);
+        clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      }
+      .gx-mob-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        min-height: 44px;
+        background: transparent;
+        border: none;
+        color: #9490a6;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 4px 2px;
+        transition: color 0.18s ease, transform 0.18s ease;
+      }
+      .gx-mob-nav-item svg {
+        width: 20px;
+        height: 20px;
+      }
+      .gx-mob-nav-item.is-active {
+        color: #fa1e4e;
+      }
+      html[data-theme="normal"] #gx-mobile-bottom-nav {
+        clip-path: none !important;
+        border-radius: 20px;
+        background: rgba(18, 18, 26, 0.9);
+        border-color: rgba(255, 255, 255, 0.12);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      }
+      html[data-theme="normal"][data-mode="light"] #gx-mobile-bottom-nav {
+        background: rgba(255, 255, 255, 0.92);
+        border-color: rgba(17, 19, 26, 0.1);
+        box-shadow: 0 12px 32px rgba(17, 19, 26, 0.12);
+      }
+      html[data-theme="normal"][data-mode="light"] .gx-mob-nav-item {
+        color: #374151;
+      }
+      html[data-theme="normal"][data-mode="light"] .gx-mob-nav-item.is-active {
+        color: #e11d48;
+      }
+
+      #gx-mobile-drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 108;
+        background: rgba(5, 5, 10, 0.55);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        display: block;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.22s ease, visibility 0.22s ease;
+      }
+      #gx-mobile-drawer-backdrop.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+      #gx-mobile-drawer {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: calc(82px + env(safe-area-inset-bottom));
+        z-index: 109;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+        background: rgba(15, 14, 22, 0.96);
+        border: 1px solid rgba(250, 30, 78, 0.4);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72);
+        clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(14px);
+        transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
+      }
+      #gx-mobile-drawer.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+      .gx-drawer-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        color: #f4f3f8;
+        font-size: 13.5px;
+        font-weight: 600;
+      }
+      html[data-theme="normal"] #gx-mobile-drawer {
+        clip-path: none !important;
+        border-radius: 20px;
+        background: rgba(18, 18, 26, 0.96);
+        border-color: rgba(255, 255, 255, 0.12);
+      }
+      html[data-theme="normal"] .gx-drawer-row {
+        border-radius: 12px;
+      }
+      html[data-theme="normal"] #gx-mobile-drawer .gx-btn-primary {
+        border-radius: 12px !important;
+      }
+      html[data-theme="normal"][data-mode="light"] #gx-mobile-drawer {
+        background: rgba(255, 255, 255, 0.97);
+        border-color: rgba(17, 19, 26, 0.1);
+        box-shadow: 0 18px 46px rgba(17, 19, 26, 0.16);
+      }
+      html[data-theme="normal"][data-mode="light"] .gx-drawer-row {
+        background: #f5f6fa;
+        border-color: rgba(17, 19, 26, 0.09);
+        color: #11131a;
+      }
+      #gxMobileVolumeRange {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: 100%;
+        accent-color: #fa1e4e;
+        cursor: pointer;
+      }
+    }
   </style>
 </head>
 <body class="bg-gx-void text-gx-text selection:bg-gx-red selection:text-white">
@@ -2678,6 +3238,22 @@
             <div class="font-tech text-[10px] lg:text-[11px] text-gx-red tracking-widest">CONNECTIVITY</div>
             <div class="font-cyber text-xs lg:text-sm font-bold text-white">WIRELESS CARPLAY</div>
           </div>
+        </div>
+      </div>
+
+      <!-- Mobile-Only Clean 3-Col Hero Spec Strip (Hidden on > 768px Desktop) -->
+      <div id="gx-mobile-hero-specs" aria-label="مشخصات کلیدی">
+        <div class="gx-mobile-spec-chip gx-chamfer-sm">
+          <div class="gx-mobile-spec-label">DISPLAY</div>
+          <div class="gx-mobile-spec-val">2K QLED</div>
+        </div>
+        <div class="gx-mobile-spec-chip gx-chamfer-sm">
+          <div class="gx-mobile-spec-label">PROCESSOR</div>
+          <div class="gx-mobile-spec-val">8-CORE 2.4GHz</div>
+        </div>
+        <div class="gx-mobile-spec-chip gx-chamfer-sm">
+          <div class="gx-mobile-spec-label">CONNECTIVITY</div>
+          <div class="gx-mobile-spec-val">CARPLAY</div>
         </div>
       </div>
     </div>
@@ -3837,7 +4413,7 @@
       const easeInOutCubic = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
       function updateScrollLock(curY, mouseDirty) {
-        const isMobile = layout.winW < 768;
+        const isMobile = layout.winW <= 768;
         const mouseFactor = isMobile ? 0 : 28;
 
         // Scroll-Linked Hero Snap -> Strict 1:1 Locked Native Scroll Exit (zero reflows)
@@ -4381,7 +4957,9 @@
         const r = jackEl.getBoundingClientRect();
         ax = r.left + r.width / 2;
         ay = r.top + r.height / 2;
-        cordLen = Math.min(435, Math.round(window.innerHeight * 0.72));
+        cordLen = window.innerWidth <= 768
+          ? Math.min(185, Math.round(window.innerHeight * 0.26))
+          : Math.min(435, Math.round(window.innerHeight * 0.72));
         if (state === 'docked') {
           x = ax;
           y = ay;
@@ -5123,6 +5701,13 @@
       });
 
       renderVolumeUI();
+
+      window.gxVolumeApi = {
+        getPercent: () => Math.round(getEffectiveVol() * 100),
+        isMuted: () => isMuted || currentVol <= 0.01,
+        setVolume: (val, nudge = true) => setVolume(val, nudge),
+        toggleMute: () => toggleMute()
+      };
     }
 
     /* ------------------------------------------------------------
@@ -5327,6 +5912,139 @@
     }
 
     /* ------------------------------------------------------------
+       14B. MOBILE BOTTOM NAV & SLIDE-UP DRAWER CONTROLLER (<= 768px)
+    ------------------------------------------------------------ */
+    function initMobileExperience() {
+      const bottomNav = document.getElementById('gx-mobile-bottom-nav');
+      const drawer = document.getElementById('gx-mobile-drawer');
+      const backdrop = document.getElementById('gx-mobile-drawer-backdrop');
+      const menuBtn = document.getElementById('gxMobileDrawerBtn');
+      const accountBtn = document.getElementById('gxMobileAccountBtn');
+      const contactBtn = document.getElementById('gxMobileContactBtn');
+      const demoBtn = document.getElementById('gxMobileDemoBtn');
+      const volRange = document.getElementById('gxMobileVolumeRange');
+      const volText = document.getElementById('gxMobileVolText');
+      const playToggleBtn = document.getElementById('gxMobileAudioToggle');
+      const audio = document.getElementById('gx-bg-audio');
+      const dockBtn = document.getElementById('gx-headphone-dock');
+      if (!bottomNav || !drawer) return;
+
+      function syncDrawerAudioUI() {
+        const pct = window.gxVolumeApi ? window.gxVolumeApi.getPercent() : Math.round((audio ? audio.volume : 0.75) * 100);
+        if (volRange) volRange.value = String(pct);
+        if (volText) volText.textContent = pct <= 1 ? 'MUTED' : `${pct}%`;
+        if (playToggleBtn && audio) {
+          const playing = !audio.paused && !audio.ended;
+          playToggleBtn.textContent = playing ? 'توقف موزیک' : 'پخش موزیک';
+        }
+      }
+
+      function setDrawerOpen(open) {
+        drawer.classList.toggle('is-open', open);
+        if (backdrop) backdrop.classList.toggle('is-open', open);
+        if (menuBtn) {
+          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          menuBtn.classList.toggle('is-active', open);
+        }
+        if (open) syncDrawerAudioUI();
+      }
+
+      if (menuBtn) {
+        menuBtn.addEventListener('click', () => setDrawerOpen(!drawer.classList.contains('is-open')));
+      }
+      if (backdrop) {
+        backdrop.addEventListener('click', () => setDrawerOpen(false));
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer.classList.contains('is-open')) setDrawerOpen(false);
+      });
+
+      bottomNav.querySelectorAll('[data-mobile-scroll]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setDrawerOpen(false);
+          const targetId = btn.dataset.mobileScroll;
+          if (targetId === 'top') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            const el = document.getElementById(targetId);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      if (accountBtn) {
+        accountBtn.addEventListener('click', () => {
+          setDrawerOpen(false);
+          const desktopProfileBtn = document.getElementById('navbar-profile-btn');
+          if (desktopProfileBtn) desktopProfileBtn.click();
+        });
+      }
+      if (contactBtn) {
+        contactBtn.addEventListener('click', () => {
+          setDrawerOpen(false);
+          const footer = document.getElementById('footer');
+          if (footer) footer.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+      if (demoBtn) {
+        demoBtn.addEventListener('click', () => {
+          setDrawerOpen(false);
+          if (typeof openDemoModal === 'function') openDemoModal();
+        });
+      }
+      if (volRange) {
+        volRange.addEventListener('input', () => {
+          const val = Number(volRange.value) / 100;
+          if (window.gxVolumeApi) window.gxVolumeApi.setVolume(val, false);
+          syncDrawerAudioUI();
+        });
+      }
+      if (playToggleBtn) {
+        playToggleBtn.addEventListener('click', () => {
+          if (audio && audio.paused) {
+            if (dockBtn && !dockBtn.classList.contains('is-dropped')) {
+              dockBtn.click();
+            } else {
+              const p = audio.play();
+              if (p && typeof p.catch === 'function') p.catch(() => {});
+            }
+          } else if (audio) {
+            audio.pause();
+          }
+          setTimeout(syncDrawerAudioUI, 60);
+        });
+      }
+      if (audio) {
+        audio.addEventListener('play', syncDrawerAudioUI);
+        audio.addEventListener('pause', syncDrawerAudioUI);
+        audio.addEventListener('volumechange', syncDrawerAudioUI);
+      }
+
+      // Highlight active mobile nav section cleanly on scroll
+      const navItems = {
+        hero: bottomNav.querySelector('[data-mobile-nav="hero"]'),
+        brands: bottomNav.querySelector('[data-mobile-nav="brands"]'),
+        samples: bottomNav.querySelector('[data-mobile-nav="samples"]')
+      };
+      function setActiveNav(key) {
+        Object.entries(navItems).forEach(([k, el]) => {
+          if (el) el.classList.toggle('is-active', k === key);
+        });
+      }
+      function updateActiveOnScroll() {
+        if (window.innerWidth > 768) return;
+        const y = (window.scrollY || 0) + window.innerHeight * 0.35;
+        const brandsTop = document.getElementById('brands')?.offsetTop ?? Infinity;
+        const samplesTop = document.getElementById('samples')?.offsetTop ?? Infinity;
+        if (y >= samplesTop) setActiveNav('samples');
+        else if (y >= brandsTop) setActiveNav('brands');
+        else setActiveNav('hero');
+      }
+      window.addEventListener('scroll', updateActiveOnScroll, { passive: true });
+      updateActiveOnScroll();
+    }
+
+    /* ------------------------------------------------------------
        15. INITIALIZE ON LOAD
     ------------------------------------------------------------ */
     window.addEventListener('load', () => {
@@ -5340,6 +6058,7 @@
       initContactHoverPreview();
       initAccountModal();
       initVolumeControl();
+      initMobileExperience();
     });
   </script>
 
@@ -5457,5 +6176,64 @@
 
   <!-- Non-blocking Water Ripple Stage for GX Switch View Transition -->
   <div id="gx-water-ripple-fx" aria-hidden="true"></div>
+
+  <!-- Mobile-Only Slide-Up Quick Drawer & Floating Bottom Nav (Hidden on > 768px) -->
+  <div id="gx-mobile-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="gx-mobile-drawer" role="dialog" aria-modal="true" aria-label="منوی سریع موبایل">
+    <div class="gx-drawer-row">
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <span class="text-xs font-bold">صدای موزیک</span>
+        <span id="gxMobileVolText" class="font-tech text-[11px] text-gx-red" dir="ltr">75%</span>
+      </div>
+      <input id="gxMobileVolumeRange" type="range" min="0" max="100" value="75" dir="ltr" aria-label="تنظیم صدای موزیک" />
+      <button id="gxMobileAudioToggle" type="button" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-gx-red/15 text-gx-ruby border border-gx-red/40 whitespace-nowrap cursor-pointer">پخش موزیک</button>
+    </div>
+
+    <button id="gxMobileContactBtn" type="button" class="gx-drawer-row cursor-pointer">
+      <span>تماس با ما و آدرس دفتر مرکزی</span>
+      <svg class="w-4 h-4 text-gx-red" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+    </button>
+
+    <button id="gxMobileDemoBtn" type="button" class="w-full gx-btn-primary gx-chamfer-sm py-3 text-sm font-bold cursor-pointer">
+      درخواست دمو و مشاوره
+    </button>
+  </aside>
+
+  <nav id="gx-mobile-bottom-nav" aria-label="ناوبری موبایل">
+    <button type="button" data-mobile-nav="hero" data-mobile-scroll="top" class="gx-mob-nav-item is-active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+      </svg>
+      <span>خانه</span>
+    </button>
+    <button type="button" data-mobile-nav="brands" data-mobile-scroll="brands" class="gx-mob-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 13l1.5-5A2 2 0 0 1 8.4 6.5h7.2a2 2 0 0 1 1.9 1.5L19 13m-14 0h14v5h-2v-1.5H7V18H5v-5z"/>
+      </svg>
+      <span>برندها</span>
+    </button>
+    <button type="button" data-mobile-nav="samples" data-mobile-scroll="samples" class="gx-mob-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="12" rx="2"/>
+        <path d="M8 20h8M12 16v4"/>
+      </svg>
+      <span>محصولات</span>
+    </button>
+    <button id="gxMobileAccountBtn" type="button" data-mobile-nav="account" class="gx-mob-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M5 20a7 7 0 0 1 14 0"/>
+      </svg>
+      <span>حساب</span>
+    </button>
+    <button id="gxMobileDrawerBtn" type="button" data-mobile-nav="menu" aria-expanded="false" class="gx-mob-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+      <span>منو</span>
+    </button>
+  </nav>
 </body>
 </html>
