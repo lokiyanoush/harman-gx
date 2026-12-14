@@ -1,0 +1,23 @@
+# OS & scratch clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.log
+
+# Unused font demo docs
+webfont/*.html
+webfont/*.css
+
+# Superseded/unreferenced product PNGs (replaced by WebP / installed shots)
+assets/products/installed/*.png
+assets/products/diamond-pro-10.png
+assets/products/tesla-x-13-6.png
+
+# Superseded historical HTML drafts (v34 and index.html remain tracked)
+harman_gx_automotive_landing_page.html
+harman_gx_automotive_landing_page_[2-9].html
+harman_gx_automotive_landing_page_1[0-9].html
+harman_gx_automotive_landing_page_2[0-9].html
+harman_gx_automotive_landing_page_3[0-3].html
