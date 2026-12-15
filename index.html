@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta id="meta-theme-color" name="theme-color" content="#09090d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="HARMAN GX" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
   <title>HARMAN | نسل جدید مانیتورهای هوشمند خودرو</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307060a'/%3E%3Cpath d='M7 8v16M25 8v16M7 16h18' stroke='%23fa1e4e' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
   <script>
@@ -10,8 +16,12 @@
       try {
         var savedTheme = localStorage.getItem('harman_ui_theme');
         var savedMode = localStorage.getItem('harman_normal_mode');
-        document.documentElement.dataset.theme = (savedTheme === 'normal' || savedTheme === 'gx') ? savedTheme : 'gx';
-        document.documentElement.dataset.mode = (savedMode === 'light' || savedMode === 'dark') ? savedMode : 'dark';
+        var theme = (savedTheme === 'normal' || savedTheme === 'gx') ? savedTheme : 'gx';
+        var mode = (savedMode === 'light' || savedMode === 'dark') ? savedMode : 'dark';
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.mode = mode;
+        var tc = document.getElementById('meta-theme-color');
+        if (tc) tc.setAttribute('content', (theme === 'normal' && mode === 'light') ? '#f5f6fa' : '#09090d');
       } catch (e) {
         document.documentElement.dataset.theme = 'gx';
         document.documentElement.dataset.mode = 'dark';
@@ -2446,8 +2456,13 @@
       #navbar a[href="#hero"] > span {
         display: none !important;
       }
+      #navbar {
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+      }
       #navbar nav,
       #navbar-profile-btn,
+      #navbar-search-btn,
       #navbar button[onclick="openDemoModal()"],
       #mobileMenuBtn,
       #mobileMenu,
@@ -2458,7 +2473,7 @@
         position: static !important;
         transform: none !important;
         order: 2;
-        margin-inline-end: 8px;
+        margin-inline-end: 0;
       }
       #gx-theme-switch {
         height: 28px !important;
@@ -2477,11 +2492,6 @@
       #gx-light-mode-btn svg {
         width: 14px !important;
         height: 14px !important;
-      }
-      #navbar-search-btn {
-        order: 3;
-        width: 34px !important;
-        height: 34px !important;
       }
       #gx-headphone-dock {
         left: 10px !important;
@@ -2511,8 +2521,9 @@
         line-height: 1.75 !important;
       }
       #parallaxStage {
-        margin-top: 6px !important;
-        padding-block: 4px !important;
+        margin-top: 24px !important;
+        padding-top: 22px !important;
+        padding-bottom: 4px !important;
       }
       #parallaxStage > [data-parallax-depth="0.58"],
       #parallaxStage > [data-parallax-depth="0.65"],
@@ -2520,14 +2531,25 @@
         display: none !important;
       }
       .harman-hero-logo {
-        width: 94vw !important;
-        transform: scale(1.2) translateY(-2%) !important;
+        width: 100vw !important;
+        opacity: 0.24 !important;
+        transform: scale(1.14) translateY(-18%) !important;
+      }
+      html[data-theme="normal"][data-mode="light"] .harman-hero-logo {
+        opacity: 0.13 !important;
       }
       .hero-monitor-img,
       #hero-monitor-img {
         width: 92vw !important;
         max-width: 480px !important;
-        max-height: 36vh !important;
+        max-height: min(36svh, 290px) !important;
+        filter: none !important;
+        transition: none !important;
+        will-change: transform;
+        backface-visibility: hidden;
+      }
+      html[data-theme="normal"][data-mode="light"] #hero-monitor-img {
+        filter: none !important;
       }
       #gx-mobile-hero-specs {
         display: grid !important;
@@ -2586,6 +2608,8 @@
         padding: 10px 12px !important;
         bottom: calc(82px + env(safe-area-inset-bottom)) !important;
         z-index: 45 !important;
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
       }
       #floating-hero-cta.is-docked {
         width: 100% !important;
@@ -2740,11 +2764,12 @@
         line-height: 1.65 !important;
       }
       #footer > div {
+        padding-top: 12px !important;
         padding-bottom: 96px !important;
       }
       #footer > div > div > .h-\[180px\] {
-        height: 140px !important;
-        margin-bottom: 16px !important;
+        height: 118px !important;
+        margin-bottom: 20px !important;
       }
       #footer > div > div > .grid {
         grid-template-columns: 1fr !important;
@@ -2823,8 +2848,8 @@
         padding: 0 4px;
         background: rgba(12, 12, 18, 0.92);
         border: 1px solid rgba(250, 30, 78, 0.35);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
         box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 18px rgba(250, 30, 78, 0.14);
         clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
       }
@@ -2900,8 +2925,8 @@
         padding: 16px;
         background: rgba(15, 14, 22, 0.96);
         border: 1px solid rgba(250, 30, 78, 0.4);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
         box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72);
         clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
         opacity: 0;
@@ -2957,6 +2982,27 @@
         width: 100%;
         accent-color: #fa1e4e;
         cursor: pointer;
+      }
+      .gx-drawer-install {
+        border-color: rgba(250, 30, 78, 0.35);
+        background: linear-gradient(135deg, rgba(250, 30, 78, 0.14), rgba(255, 255, 255, 0.03));
+      }
+      html[data-theme="normal"][data-mode="light"] .gx-drawer-install {
+        background: linear-gradient(135deg, rgba(225, 29, 72, 0.1), #f5f6fa);
+        border-color: rgba(225, 29, 72, 0.28);
+      }
+      .gx-ios-install-hint {
+        padding: 8px 12px;
+        font-size: 12px;
+        line-height: 1.6;
+        border-radius: 10px;
+        background: rgba(250, 30, 78, 0.1);
+        border: 1px solid rgba(250, 30, 78, 0.25);
+        color: #f4f3f8;
+      }
+      html[data-theme="normal"][data-mode="light"] .gx-ios-install-hint {
+        background: rgba(225, 29, 72, 0.08);
+        color: #11131a;
       }
     }
   </style>
@@ -3933,6 +3979,7 @@
         overlay.classList.add('hidden');
         overlay.classList.remove('flex');
       }
+      window.gxOpenSearchOverlay = openSearchOverlay;
 
       function renderSearchResults(rawQuery) {
         const q = (rawQuery || '').trim().toLowerCase();
@@ -4320,10 +4367,13 @@
       let lastMonitorTransform = '';
       let lastBadgeTransform = '';
 
+      let lastMeasuredWidth = window.innerWidth;
+
       function measureLayout() {
         const sy = window.scrollY || 0;
         layout.winW = window.innerWidth;
         layout.winH = window.innerHeight;
+        lastMeasuredWidth = layout.winW;
 
         if (heroCtaButtons || floatingHeroCta) {
           layout.ctaDockedH = heroCtaButtons ? (heroCtaButtons.offsetHeight + 12) : 56;
@@ -4369,6 +4419,10 @@
 
       let resizeTimer = 0;
       function scheduleMeasure() {
+        const curW = window.innerWidth;
+        if (curW <= 768 && Math.abs(curW - lastMeasuredWidth) <= 2 && layout.startW > 0) {
+          return;
+        }
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(measureLayout, 60);
       }
@@ -4698,7 +4752,7 @@
         const logoCols = Math.max(16, Math.round(targetW / cellSize));
         const logoRows = Math.max(8, Math.round(targetH / cellSize));
         const startCol = Math.floor((cols - logoCols) / 2);
-        const topBandCenterY = Math.min(138, height * 0.24);
+        const topBandCenterY = width <= 768 ? 72 : Math.min(138, height * 0.24);
         const startRow = Math.max(3, Math.floor(topBandCenterY / cellSize - logoRows / 2));
 
         // Sample trimmed region onto exact LED grid resolution
@@ -4768,8 +4822,12 @@
         mouseY = -9999;
       });
 
+      let lastFooterW = window.innerWidth;
       let footerResizeTimer = 0;
       const scheduleFooterResize = () => {
+        const curW = window.innerWidth;
+        if (curW <= 768 && Math.abs(curW - lastFooterW) <= 2 && logoCells.length > 0) return;
+        lastFooterW = curW;
         clearTimeout(footerResizeTimer);
         footerResizeTimer = setTimeout(buildPixelMap, 80);
       };
@@ -5732,7 +5790,15 @@
         }
       }
 
+      function syncMetaThemeColor() {
+        const tc = document.getElementById('meta-theme-color');
+        if (!tc) return;
+        const isLight = document.documentElement.dataset.theme === 'normal' && document.documentElement.dataset.mode === 'light';
+        tc.setAttribute('content', isLight ? '#f5f6fa' : '#09090d');
+      }
+
       function notifyThemeChange() {
+        syncMetaThemeColor();
         window.dispatchEvent(new CustomEvent('harman:themechange'));
         requestAnimationFrame(() => {
           window.dispatchEvent(new Event('resize'));
@@ -5919,6 +5985,10 @@
       const drawer = document.getElementById('gx-mobile-drawer');
       const backdrop = document.getElementById('gx-mobile-drawer-backdrop');
       const menuBtn = document.getElementById('gxMobileDrawerBtn');
+      const searchBtn = document.getElementById('gxMobileSearchBtn');
+      const brandsBtn = document.getElementById('gxMobileBrandsBtn');
+      const installBtn = document.getElementById('gxMobileInstallBtn');
+      const iosHint = document.getElementById('gxIosInstallHint');
       const accountBtn = document.getElementById('gxMobileAccountBtn');
       const contactBtn = document.getElementById('gxMobileContactBtn');
       const demoBtn = document.getElementById('gxMobileDemoBtn');
@@ -5972,6 +6042,24 @@
         });
       });
 
+      if (searchBtn) {
+        searchBtn.addEventListener('click', () => {
+          setDrawerOpen(false);
+          if (typeof window.gxOpenSearchOverlay === 'function') {
+            window.gxOpenSearchOverlay();
+          } else {
+            const desktopSearchBtn = document.getElementById('navbar-search-btn');
+            if (desktopSearchBtn) desktopSearchBtn.click();
+          }
+        });
+      }
+      if (brandsBtn) {
+        brandsBtn.addEventListener('click', () => {
+          setDrawerOpen(false);
+          const brands = document.getElementById('brands');
+          if (brands) brands.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
       if (accountBtn) {
         accountBtn.addEventListener('click', () => {
           setDrawerOpen(false);
@@ -6020,12 +6108,29 @@
         audio.addEventListener('volumechange', syncDrawerAudioUI);
       }
 
-      // Highlight active mobile nav section cleanly on scroll
+      // Highlight active mobile nav section cleanly on scroll (zero offsetTop reflows inside scroll)
       const navItems = {
         hero: bottomNav.querySelector('[data-mobile-nav="hero"]'),
-        brands: bottomNav.querySelector('[data-mobile-nav="brands"]'),
         samples: bottomNav.querySelector('[data-mobile-nav="samples"]')
       };
+      let cachedSamplesTop = Infinity;
+      let cachedFooterTop = Infinity;
+      function cacheNavOffsets() {
+        const samplesEl = document.getElementById('samples');
+        const footerEl = document.getElementById('footer');
+        cachedSamplesTop = samplesEl ? samplesEl.offsetTop : Infinity;
+        cachedFooterTop = footerEl ? footerEl.offsetTop : Infinity;
+      }
+      cacheNavOffsets();
+      window.addEventListener('load', cacheNavOffsets, { passive: true });
+      let lastMobScrollW = window.innerWidth;
+      window.addEventListener('resize', () => {
+        if (Math.abs(window.innerWidth - lastMobScrollW) > 2) {
+          lastMobScrollW = window.innerWidth;
+          cacheNavOffsets();
+        }
+      }, { passive: true });
+
       function setActiveNav(key) {
         Object.entries(navItems).forEach(([k, el]) => {
           if (el) el.classList.toggle('is-active', k === key);
@@ -6034,14 +6139,55 @@
       function updateActiveOnScroll() {
         if (window.innerWidth > 768) return;
         const y = (window.scrollY || 0) + window.innerHeight * 0.35;
-        const brandsTop = document.getElementById('brands')?.offsetTop ?? Infinity;
-        const samplesTop = document.getElementById('samples')?.offsetTop ?? Infinity;
-        if (y >= samplesTop) setActiveNav('samples');
-        else if (y >= brandsTop) setActiveNav('brands');
+        if (y >= cachedSamplesTop && y < cachedFooterTop) setActiveNav('samples');
         else setActiveNav('hero');
       }
       window.addEventListener('scroll', updateActiveOnScroll, { passive: true });
       updateActiveOnScroll();
+
+      // PWA Service Worker & Install Prompt
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+      }
+
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+      let deferredInstallPrompt = null;
+
+      function refreshInstallBtn() {
+        if (!installBtn) return;
+        if (isStandalone) {
+          installBtn.classList.add('hidden');
+          if (iosHint) iosHint.classList.add('hidden');
+          return;
+        }
+        installBtn.classList.toggle('hidden', !(deferredInstallPrompt || isIos));
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        refreshInstallBtn();
+      });
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        if (installBtn) installBtn.classList.add('hidden');
+        if (iosHint) iosHint.classList.add('hidden');
+      });
+
+      if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+          if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            try { await deferredInstallPrompt.userChoice; } catch {}
+            deferredInstallPrompt = null;
+            refreshInstallBtn();
+          } else if (isIos && iosHint) {
+            iosHint.classList.toggle('hidden');
+          }
+        });
+      }
+      refreshInstallBtn();
     }
 
     /* ------------------------------------------------------------
@@ -6189,12 +6335,29 @@
       <button id="gxMobileAudioToggle" type="button" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-gx-red/15 text-gx-ruby border border-gx-red/40 whitespace-nowrap cursor-pointer">پخش موزیک</button>
     </div>
 
+    <button id="gxMobileBrandsBtn" type="button" class="gx-drawer-row cursor-pointer">
+      <span>برندها و سازگاری خودرو</span>
+      <svg class="w-4 h-4 text-gx-red" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l1.5-5A2 2 0 0 1 8.4 6.5h7.2a2 2 0 0 1 1.9 1.5L19 13m-14 0h14v5h-2v-1.5H7V18H5v-5z"/>
+      </svg>
+    </button>
+
     <button id="gxMobileContactBtn" type="button" class="gx-drawer-row cursor-pointer">
       <span>تماس با ما و آدرس دفتر مرکزی</span>
       <svg class="w-4 h-4 text-gx-red" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
       </svg>
     </button>
+
+    <button id="gxMobileInstallBtn" type="button" class="gx-drawer-row gx-drawer-install hidden cursor-pointer">
+      <span>نصب اپلیکیشن هارمن</span>
+      <svg class="w-4 h-4 text-gx-red" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+      </svg>
+    </button>
+    <div id="gxIosInstallHint" class="gx-ios-install-hint hidden">
+      برای نصب در آیفون، دکمه <strong>Share</strong> مرورگر Safari را بزنید و گزینه <strong>Add to Home Screen</strong> را انتخاب کنید.
+    </div>
 
     <button id="gxMobileDemoBtn" type="button" class="w-full gx-btn-primary gx-chamfer-sm py-3 text-sm font-bold cursor-pointer">
       درخواست دمو و مشاوره
@@ -6208,11 +6371,12 @@
       </svg>
       <span>خانه</span>
     </button>
-    <button type="button" data-mobile-nav="brands" data-mobile-scroll="brands" class="gx-mob-nav-item">
+    <button id="gxMobileSearchBtn" type="button" data-mobile-nav="search" aria-label="جستجو" class="gx-mob-nav-item">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M5 13l1.5-5A2 2 0 0 1 8.4 6.5h7.2a2 2 0 0 1 1.9 1.5L19 13m-14 0h14v5h-2v-1.5H7V18H5v-5z"/>
+        <circle cx="11" cy="11" r="7"/>
+        <path d="M20 20l-3.8-3.8"/>
       </svg>
-      <span>برندها</span>
+      <span>جستجو</span>
     </button>
     <button type="button" data-mobile-nav="samples" data-mobile-scroll="samples" class="gx-mob-nav-item">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
